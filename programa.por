@@ -16,16 +16,28 @@ programa {
       escreva("Escolha uma opção: \n")
   }
 
+      funcao menuAdicionarItem(){
+    	escreva("--- CATÁLOGO DE PRODUTOS ---\n")
+					escreva("1. Camisa Esportiva (Estoque: ", estoque_prod1, ") - R$ ", preco_prod1, "\n")
+					escreva("2. Boné Casual (Estoque: ", estoque_prod2, ") - R$ ", preco_prod2, "\n")
+					escreva("3. Tênis de Corrida (Estoque: ", estoque_prod3, ") - R$ ", preco_prod3, "\n")
+					escreva("Escolha o produto que deseja adicionar: \n")
+					leia(opcao_crud)
+					escreva("Digite a quantidade desejada: \n ")
+					leia(quantidade_temp)
 
+
+
+      }
 
   
-      funcao menuRemoveItem() {
+        funcao menuRemoveItem() {
           escreva("--- REMOVER ITEM DO CARRINHO ---\n")
           escreva("1. Camisa Esportiva (No carrinho:)\n")
           escreva("2. Boné Casual (No carrinho:)\n")
           escreva("3. Tênis de Corrida (No carrinho:)\n")
           escreva("Escolha o item que deseja remover:\n")
-}
+        }
 
 
 
