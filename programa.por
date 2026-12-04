@@ -47,7 +47,66 @@ programa {
 					escreva("Digite a quantidade desejada: \n ")
 					leia(quantidade_temp)
 
+      se (opcao_crud == 1)
+					{
+						se (quantidade_temp > 0 e quantidade_temp <= estoque_prod1) {
+							qtd_carrinho_prod1 = qtd_carrinho_prod1 + quantidade_temp
+							estoque_prod1 = estoque_prod1 - quantidade_temp
+							escreva("\nItem adicionado ao carrinho com sucesso!\n")
+						} senao {
+							escreva("\nQuantidade inválida ou estoque insuficiente!\n")
+						}
+					}
+					senao se (opcao_crud == 2)
+					{
+						se (quantidade_temp > 0 e quantidade_temp <= estoque_prod2) {
+							qtd_carrinho_prod2 = qtd_carrinho_prod2 + quantidade_temp
+							estoque_prod2 = estoque_prod2 - quantidade_temp
+							escreva("\nItem adicionado ao carrinho com sucesso!\n")
+						} senao {
+							escreva("\nQuantidade inválida ou estoque insuficiente!\n")
+						}
+					}
+					senao se (opcao_crud == 3)
+					{
+						se (quantidade_temp > 0 e quantidade_temp <= estoque_prod3) {
+							qtd_carrinho_prod3 = qtd_carrinho_prod3 + quantidade_temp
+							estoque_prod3 = estoque_prod3 - quantidade_temp
+							escreva("\nItem adicionado ao carrinho com sucesso!\n")
+						} senao {
+							escreva("\nQuantidade inválida ou estoque insuficiente!\n")
+						}
+					}
+					senao {
+						escreva("\nProduto inválido!\n")
+					}
+					
+					escreva("\nPressione ENTER para voltar ao menu...")
+					leia(tecla_pausa)
+				
+             }
+             
 
+    funcao ver_carrinho(){
+          limpa()
+					escreva("--- MEU CARRINHO DE COMPRAS ---\n")
+					se (qtd_carrinho_prod1 == 0 e qtd_carrinho_prod2 == 0 e qtd_carrinho_prod3 == 0)
+					{
+						escreva("Seu carrinho está vazio.\n")
+					}
+					senao
+					{
+						se (qtd_carrinho_prod1 > 0) {
+							escreva("- ", qtd_carrinho_prod1, "x Camisa Esportiva (R$ ", (qtd_carrinho_prod1 * preco_prod1), ")\n")
+						}
+						se (qtd_carrinho_prod2 > 0) {
+							escreva("- ", qtd_carrinho_prod2, "x Boné Casual (R$ ", (qtd_carrinho_prod2 * preco_prod2), ")\n")
+						}
+						se (qtd_carrinho_prod3 > 0) {
+							escreva("- ", qtd_carrinho_prod3, "x Tênis de Corrida (R$ ", (qtd_carrinho_prod3 * preco_prod3), ")\n")
+						}
+					}
+				}
 
       }
 
