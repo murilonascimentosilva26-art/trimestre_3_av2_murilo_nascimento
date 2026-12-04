@@ -1,20 +1,29 @@
 programa {
   funcao inicio() {
-    
-    
+   
+    // Variáveis de controle de navegação
+		inteiro opcao_menu_principal = -1
+		inteiro opcao_crud = -1
+		inteiro opcao_pagamento = 0
+		
+		// Variável auxiliar para pausar a tela
+		cadeia tecla_pausa = ""
+		
+		// Preços e Estoques fixos dos Produtos
+		real preco_prod1 = 150.0, preco_prod2 = 60.0, preco_prod3 = 250.0
+		inteiro estoque_prod1 = 10, estoque_prod2 = 15, estoque_prod3 = 8
 
-    funcao menuPrincipal() {
+		// Variáveis do CARRINHO DE COMPRAS (Qtds dos Itens)
+		inteiro qtd_carrinho_prod1 = 0
+		inteiro qtd_carrinho_prod2 = 0
+		inteiro qtd_carrinho_prod3 = 0
 
-      escreva("=== BEM-VINDO À NOSSA LOJA VIRTUAL ===\n")
-      escreva("------------------------------------\n")
-      escreva("MENU PRINCIPAL\n")
-      escreva("1. Ver Produtos e Adicionar ao Carrinho (CREATE)\n")
-      escreva("2. Ver Meus Itens no Carrinho (READ)\n")
-      escreva("3. Alterar Quantidade no Carrinho (UPDATE)\n")
-      escreva("4. Remover Item do Carrinho (DELETE)\n")
-      escreva("0. Finalizar Compra e Ir ao Pagamento\n")
-      escreva("Escolha uma opção: \n")
-  }
+		// Variáveis auxiliares para operações
+		inteiro quantidade_temp = 0
+		real valor_total_bruto = 0.0
+		real valor_desconto = 0.0
+		real valor_final = 0.0
+    
 
       funcao menuAdicionarItem(){
     	escreva("--- CATÁLOGO DE PRODUTOS ---\n")
@@ -25,6 +34,44 @@ programa {
 					leia(opcao_crud)
 					escreva("Digite a quantidade desejada: \n ")
 					leia(quantidade_temp)
+
+        se (opcao_crud == 1)
+					{
+						se (quantidade_temp > 0 e quantidade_temp <= estoque_prod1) {
+							qtd_carrinho_prod1 = qtd_carrinho_prod1 + quantidade_temp
+							estoque_prod1 = estoque_prod1 - quantidade_temp
+							escreva("\nItem adicionado ao carrinho com sucesso!\n")
+						} senao {
+							escreva("\nQuantidade inválida ou estoque insuficiente!\n")
+						}
+					}
+					senao se (opcao_crud == 2)
+					{
+						se (quantidade_temp > 0 e quantidade_temp <= estoque_prod2) {
+							qtd_carrinho_prod2 = qtd_carrinho_prod2 + quantidade_temp
+							estoque_prod2 = estoque_prod2 - quantidade_temp
+							escreva("\nItem adicionado ao carrinho com sucesso!\n")
+						} senao {
+							escreva("\nQuantidade inválida ou estoque insuficiente!\n")
+						}
+					}
+					senao se (opcao_crud == 3)
+					{
+						se (quantidade_temp > 0 e quantidade_temp <= estoque_prod3) {
+							qtd_carrinho_prod3 = qtd_carrinho_prod3 + quantidade_temp
+							estoque_prod3 = estoque_prod3 - quantidade_temp
+							escreva("\nItem adicionado ao carrinho com sucesso!\n")
+						} senao {
+							escreva("\nQuantidade inválida ou estoque insuficiente!\n")
+						}
+					}
+					senao {
+						escreva("\nProduto inválido!\n")
+					}
+					
+					escreva("\nPressione ENTER para voltar ao menu...")
+					leia(tecla_pausa)
+   }
 
     
 
@@ -70,9 +117,20 @@ programa {
 					escreva("2. Boné Casual      (No carrinho: ", qtd_carrinho_prod2, ")\n")
 					escreva("3. Tênis de Corrida (No carrinho: ", qtd_carrinho_prod3, ")\n")
 					escreva("Escolha o item que deseja remover totalmente: ")
-                    leia(opcao_crud)
+                          leia(opcao_crud)
 
-		
+        
+       funcao menuPrincipal() {
 
+      escreva("=== BEM-VINDO À NOSSA LOJA VIRTUAL ===\n")
+      escreva("------------------------------------\n")
+      escreva("MENU PRINCIPAL\n")
+      escreva("1. Ver Produtos e Adicionar ao Carrinho (CREATE)\n")
+      escreva("2. Ver Meus Itens no Carrinho (READ)\n")
+      escreva("3. Alterar Quantidade no Carrinho (UPDATE)\n")
+      escreva("4. Remover Item do Carrinho (DELETE)\n")
+      escreva("0. Finalizar Compra e Ir ao Pagamento\n")
+      escreva("Escolha uma opção: \n")
   }
+      
 }
